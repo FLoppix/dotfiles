@@ -27,6 +27,14 @@ else
     echo "==> tree-sitter CLI already installed"
 fi
 
+# Install plannotator-tui (git diff review + annotate, used by the Rex config)
+if ! command -v plannotator-tui &> /dev/null; then
+    echo "==> Installing plannotator-tui..."
+    brew install plannotator/tap/plannotator-tui
+else
+    echo "==> plannotator-tui already installed"
+fi
+
 # Install TPM (Tmux Plugin Manager)
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
     echo "==> Installing Tmux Plugin Manager (TPM)..."

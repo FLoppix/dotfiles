@@ -89,7 +89,8 @@
 - Sessions are created with `rex.call("session.create", { label, initial_windows })` — the `rex.session.*` Lua helper has no `create`/`destroy`. Cross-session teardown cannot use `session.destroy` (409 conflict); `worktree_remove` resolves the `rex` CLI path and runs `rex kill <session_id>`.
 - The `*_prompt` actions open a floating layer running a small `sh -c` script that calls `rex do -s "$1" ...`; the pickers need `fzf`, and `worktree_open_prompt` uses `jq`.
 - Prefix sequences mirror the tmux config: `ctrl+space>` (`|` split right, `-` split down, arrows resize, `r` reload).
-- Floating tool popups are custom actions (`popup_lazygit`, `popup_hunk`, `popup_ghui`, `popup_wt`); they open in the focused pane's working directory.
+- Floating tool popups are custom actions (`popup_lazygit`, `popup_ghui`, `popup_wt`); they open in the focused pane's working directory.
+- Diff review/annotate is [plannotator-tui](https://github.com/plannotator/plannotator-tui) (replaces hunk): `dot_config/rex/plannotator/annotate.lua` is vendored from `plannotator-tui rex install --print` (re-run after upgrades). Binds: `ctrl+space>h` review changes, `ctrl+space>shift+h` pick changes, `ctrl+space>a` agent's last reply. Reviews open as popups (`placement = "popup"`) and Send delivers annotations back to the focused pane's agent.
 - `context.popup` runs every command under the user's **login + interactive shell** (`context.login_cmd` wraps the argv in `zsh -lic`), so popups (and anything they spawn, e.g. git hooks run by lazygit) get the full terminal PATH — the server PATH inside actions has no node/brew tools.
 - Worktree actions are also CLI-invokable: `rex do worktree_add name=foo agent=pi`, `rex do worktree_open name=foo`, `rex do worktree_remove name=foo`.
 - After editing: `chezmoi apply ~/.config/rex`, then `rex config check` and `rex config reload`. Rex does not watch the file.
@@ -139,6 +140,11 @@
 - **tmux** + TPM (tmux plugin manager)
 - **tree-sitter CLI** (required by nvim-treesitter to compile parsers)
 - **Homebrew** (macOS) — used in install script
+
+## Skills
+
+- **Database / schema modeling**: when working with databases — creating or modifying tables, indexes, or queries, planning migrations, or designing schemas — load the matching PlanetScale database skill (`mysql`, `postgres`, `vitess`, or `neki` from `planetscale/database-skills`) before writing SQL or schema changes. Model the schema with the skill's conventions (index-aware schema generation, PlanetScale branching/foreign-key workflow) instead of guessing.
+- **PlanetScale operations**: for PlanetScale org/database workflows (Insights, schema recommendations, deploy requests, `pscale` CLI), load the relevant `planetscale-*` skill from `planetscale/skills`.
 
 ## Notes for Agents
 

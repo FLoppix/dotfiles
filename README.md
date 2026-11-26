@@ -154,7 +154,9 @@ Rex keeps its own defaults; the prefix sequences below mirror the tmux workflow.
 | `C-space + ]` / `[` | Next / previous session |
 | `C-space + g` | lazygit popup |
 | `C-space + G` | ghui popup |
-| `C-space + h` | hunk diff popup |
+| `C-space + h` | plannotator code review popup (annotate + send to agent) |
+| `C-space + Shift-h` | plannotator change picker (uncommitted / staged / branch / commits) |
+| `C-space + a` | plannotator: review the agent's last reply |
 | `C-space + t` | worktree switch popup |
 | `C-space + w` | New worktree session (agent + name prompt) |
 | `C-space + o` | Open worktree session (fzf picker) |

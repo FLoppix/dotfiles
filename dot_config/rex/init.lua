@@ -11,6 +11,12 @@
 local context = require("context")
 local terminal = context.terminal
 
+-- plannotator-tui reviews (https://github.com/plannotator/plannotator-tui).
+-- The module is vendored from `plannotator-tui rex install --print`; run that
+-- again after upgrading the binary. We bind our own keys below, so the
+-- module binds none of its macOS defaults.
+require("plannotator.annotate").setup{ placement = "popup", keys = false }
+
 ----------------------------------------------------------------------
 -- tmux-style prefix (Ctrl+Space)
 ----------------------------------------------------------------------
@@ -129,16 +135,6 @@ rex.action {
 }
 
 rex.action {
-    name = "popup_hunk",
-    title = "Popup: hunk diff",
-    category = "Popups",
-    keywords = "git diff hunk review popup",
-    run = function(ctx)
-        context.popup(ctx, { "hunk", "diff" }, "hunk", { 0.05, 0.05, 0.9, 0.9 })
-    end,
-}
-
-rex.action {
     name = "popup_ghui",
     title = "Popup: GitHub UI",
     category = "Popups",
@@ -158,9 +154,14 @@ rex.action {
     end,
 }
 
+-- plannotator-tui review popups (actions come from plannotator.annotate).
+-- h: code review of the focused pane's uncommitted changes, replacing hunk.
+rex.bind("ctrl+space>h", "annotate_review")
+rex.bind("ctrl+space>shift+h", "annotate_review_pick")
+rex.bind("ctrl+space>a", "annotate_last")
+
 rex.bind("ctrl+space>g", "popup_lazygit")
 rex.bind("ctrl+space>shift+g", "popup_ghui")
-rex.bind("ctrl+space>h", "popup_hunk")
 rex.bind("ctrl+space>t", "popup_wt")
 
 ----------------------------------------------------------------------
