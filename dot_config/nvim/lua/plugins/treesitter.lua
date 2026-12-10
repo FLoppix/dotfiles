@@ -5,6 +5,7 @@ local ensure_installed = {
     "typescript", "javascript", "tsx",
     "html", "css", "json", "bash", "markdown", "markdown_inline",
     "http", "dockerfile",
+    "vimdoc", -- required by :helptags in Neovim 0.13+
 }
 
 treesitter.install(ensure_installed)
